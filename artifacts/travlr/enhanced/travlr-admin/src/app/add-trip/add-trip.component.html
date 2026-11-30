@@ -1,0 +1,57 @@
+<div class="container" style="max-width: 720px">
+  <h1 class="h3 mb-3">Add Trip</h1>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <form [formGroup]="addForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="mb-3">
+      <label for="code" class="form-label">Code</label>
+      <input id="code" type="text" class="form-control" formControlName="code" placeholder="REEF04"
+        [class.is-invalid]="submitted && f['code'].errors" />
+      <div class="invalid-feedback">Code must be 3 to 20 letters, numbers, or dashes.</div>
+    </div>
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input id="name" type="text" class="form-control" formControlName="name" placeholder="Trip name"
+        [class.is-invalid]="submitted && f['name'].errors" />
+      <div class="invalid-feedback">Name must be 2 to 100 characters, without < or >.</div>
+    </div>
+    <div class="mb-3">
+      <label for="length" class="form-label">Length</label>
+      <input id="length" type="text" class="form-control" formControlName="length" placeholder="4 nights / 5 days"
+        [class.is-invalid]="submitted && f['length'].errors" />
+      <div class="invalid-feedback">Length must be 3 to 50 characters, such as 4 nights / 5 days.</div>
+    </div>
+    <div class="mb-3">
+      <label for="start" class="form-label">Start date</label>
+      <input id="start" type="date" class="form-control" formControlName="start"
+        [class.is-invalid]="submitted && f['start'].errors" />
+      <div class="invalid-feedback">Start date is required.</div>
+    </div>
+    <div class="mb-3">
+      <label for="resort" class="form-label">Resort</label>
+      <input id="resort" type="text" class="form-control" formControlName="resort" placeholder="Resort name"
+        [class.is-invalid]="submitted && f['resort'].errors" />
+      <div class="invalid-feedback">Resort must be 2 to 100 characters, without < or >.</div>
+    </div>
+    <div class="mb-3">
+      <label for="perPerson" class="form-label">Price per person</label>
+      <input id="perPerson" type="text" class="form-control" formControlName="perPerson" placeholder="$899.00"
+        [class.is-invalid]="submitted && f['perPerson'].errors" />
+      <div class="invalid-feedback">Price must look like $899.00.</div>
+    </div>
+    <div class="mb-3">
+      <label for="image" class="form-label">Image</label>
+      <input id="image" type="text" class="form-control" formControlName="image" placeholder="/images/reef3.jpg"
+        [class.is-invalid]="submitted && f['image'].errors" />
+      <div class="invalid-feedback">Image must be a path like /images/reef3.jpg.</div>
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea id="description" rows="5" class="form-control" formControlName="description"
+        [class.is-invalid]="submitted && f['description'].errors"></textarea>
+      <div class="invalid-feedback">Description must be 10 to 2000 characters, without < or >.</div>
+    </div>
+    <button type="submit" class="btn btn-success me-2">Save</button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+  </form>
+</div>

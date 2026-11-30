@@ -1,0 +1,21 @@
+RUN 3  Plain minimax vs alpha-beta pruning (same evaluateBoard, same positions)
+
+   position  depth  plain move (nodes)   alpha-beta move (nodes)   same?  fewer nodes
+   seed 11        3  E7-D6  (   384)        E7-D6  (    95)           yes     75.3%
+   seed 11        4  A7-B6  (  2204)        A7-B6  (   299)           yes     86.4%
+   seed 11        5  G5-F4  ( 11183)        G5-F4  (   517)           yes     95.4%
+   seed 21        3  B2-C3  (   202)        B2-C3  (    67)           yes     66.8%
+   seed 21        4  B2-C3  (  1001)        B2-C3  (   176)           yes     82.4%
+   seed 21        5  B2-C3  (  4839)        B2-C3  (   426)           yes     91.2%
+   seed 33        3  B6-A5  (   337)        B6-A5  (   110)           yes     67.4%
+   seed 33        4  B6-A5  (  1862)        B6-A5  (   256)           yes     86.3%
+   seed 33        5  B6-A5  ( 11271)        B6-A5  (   918)           yes     91.9%
+   seed 45        3  B2-C3  (    64)        B2-C3  (    22)           yes     65.6%
+   seed 45        4  B2-C3  (   480)        B2-C3  (    87)           yes     81.9%
+   seed 45        5  B2-C3  (  3611)        B2-C3  (   212)           yes     94.1%
+   seed 57        3  A7-B6  (   361)        A7-B6  (    83)           yes     77.0%
+   seed 57        4  A7-B6  (  2176)        A7-B6  (   190)           yes     91.3%
+   seed 57        5  A7-B6  ( 13155)        A7-B6  (   526)           yes     96.0%
+
+Chose the same move in 15 of 15 searches; total nodes 53130 (plain) vs 3984 (alpha-beta), 92.5% fewer.
+Combined (forward-chaining) method, depths 3 and 4: same turn chosen in 10 of 10 searches; nodes 9084 vs 1498 (83.5% fewer).

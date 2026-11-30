@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "Travlr Module 7 - Authentication",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run 'npm run seed:users' first. Run requests top to bottom; Login saves the JWT into the {{token}} collection variable."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register new user (201)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('201 Created', () => pm.response.to.have.status(201));",
+        "pm.test('returns a token', () => pm.expect(pm.response.json().token).to.be.a('string'));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman User\",\n  \"email\": \"{{$timestamp}}@travlr.test\",\n  \"password\": \"PostmanPass123!\"\n}" },
+        "url": "{{baseUrl}}/register"
+      }
+    },
+    {
+      "name": "2. Register with short password (400)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bad Pw\",\n  \"email\": \"badpw@travlr.test\",\n  \"password\": \"short\"\n}" },
+        "url": "{{baseUrl}}/register"
+      }
+    },
+    {
+      "name": "3. Register duplicate email (400)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Dup\",\n  \"email\": \"admin@travlr.test\",\n  \"password\": \"AdminPass123!\"\n}" },
+        "url": "{{baseUrl}}/register"
+      }
+    },
+    {
+      "name": "4. Login with wrong password (401)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@travlr.test\",\n  \"password\": \"wrong-password\"\n}" },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "5. Login with valid mock user (200, saves token)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "const t = pm.response.json().token;",
+        "pm.test('returns a token', () => pm.expect(t).to.be.a('string'));",
+        "pm.collectionVariables.set('token', t);"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@travlr.test\",\n  \"password\": \"AdminPass123!\"\n}" },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "6. GET all trips, no token (200, still public)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/trips" }
+    },
+    {
+      "name": "7. POST trip, no token (401)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"code\": \"TEST01\",\n  \"name\": \"Postman Trip\",\n  \"length\": \"3 nights / 4 days\",\n  \"start\": \"2027-01-15\",\n  \"resort\": \"Test Resort\",\n  \"perPerson\": \"$500.00\",\n  \"image\": \"/images/reef1.jpg\",\n  \"description\": \"Created by Postman.\"\n}" },
+        "url": "{{baseUrl}}/trips"
+      }
+    },
+    {
+      "name": "8. POST trip, garbage token (401)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer not.a.real.token" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"code\": \"TEST01\"\n}" },
+        "url": "{{baseUrl}}/trips"
+      }
+    },
+    {
+      "name": "9. POST trip, valid token (201)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('201 Created', () => pm.response.to.have.status(201));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"code\": \"TEST01\",\n  \"name\": \"Postman Trip\",\n  \"length\": \"3 nights / 4 days\",\n  \"start\": \"2027-01-15\",\n  \"resort\": \"Test Resort\",\n  \"perPerson\": \"$500.00\",\n  \"image\": \"/images/reef1.jpg\",\n  \"description\": \"Created by Postman.\"\n}" },
+        "url": "{{baseUrl}}/trips"
+      }
+    },
+    {
+      "name": "10. PUT trip, no token (401)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+      ]}}],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Hacked\"\n}" },
+        "url": "{{baseUrl}}/trips/TEST01"
+      }
+    },
+    {
+      "name": "11. PUT trip, valid token (200)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('name updated', () => pm.expect(pm.response.json().name).to.eql('Postman Trip (edited)'));"
+      ]}}],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"code\": \"TEST01\",\n  \"name\": \"Postman Trip (edited)\",\n  \"length\": \"3 nights / 4 days\",\n  \"start\": \"2027-01-15\",\n  \"resort\": \"Test Resort\",\n  \"perPerson\": \"$550.00\",\n  \"image\": \"/images/reef1.jpg\",\n  \"description\": \"Edited by Postman.\"\n}" },
+        "url": "{{baseUrl}}/trips/TEST01"
+      }
+    },
+    {
+      "name": "12. DELETE trip, no token (401)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+      ]}}],
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/trips/TEST01" }
+    },
+    {
+      "name": "13. DELETE trip, valid token (204)",
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+      ]}}],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/trips/TEST01"
+      }
+    }
+  ]
+}

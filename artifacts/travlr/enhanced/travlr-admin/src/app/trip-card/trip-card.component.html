@@ -1,0 +1,18 @@
+<div class="card h-100 shadow-sm">
+  <img [src]="imageUrl" class="card-img-top trip-img" [alt]="trip.name" />
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ trip.name }}</h5>
+    <h6 class="card-subtitle mb-2 text-muted">{{ trip.code }}</h6>
+    <ul class="list-unstyled small mb-2">
+      <li><strong>Length:</strong> {{ trip.length }}</li>
+      <li><strong>Start:</strong> {{ trip.start | date: 'mediumDate' : 'UTC' }}</li>
+      <li><strong>Resort:</strong> {{ trip.resort }}</li>
+      <li><strong>Per person:</strong> {{ trip.perPerson }}</li>
+    </ul>
+    <p class="card-text flex-grow-1">{{ trip.description }}</p>
+    <div class="d-flex gap-2" *ngIf="canEdit">
+      <button type="button" class="btn btn-primary btn-sm" (click)="editTrip()">Edit</button>
+      <button type="button" class="btn btn-outline-danger btn-sm" *ngIf="canDelete" (click)="deleteTrip()">Delete</button>
+    </div>
+  </div>
+</div>

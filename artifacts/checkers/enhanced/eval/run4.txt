@@ -1,0 +1,41 @@
+RUN 4  Forward-chaining inference system on a forced-capture position
+
+    A  B  C  D  E  F  G  H
+8      .     .     .     b 
+7   .     .     .     .    
+6      .     .     b     . 
+5   .     .     .     .    
+4      .     b     .     . 
+3   w     w     .     .    
+2      .     .     .     . 
+1   .     .     .     w    
+w/b = white/black pawn, W/B = white/black king.  Columns A-H = x 0-7, rows 1-8 = y 0-7.
+White to move.
+
+Knowledge base: 65 facts (6 occupied, 58 empty, 1 turn). Occupied-square facts:
+   occupied(A3, White, Pawn)
+   occupied(C3, White, Pawn)
+   occupied(D4, Black, Pawn)
+   occupied(F6, Black, Pawn)
+   occupied(G1, White, Pawn)
+   occupied(H8, Black, Pawn)
+   turn(White)
+
+Facts derived, in the order the rules fired:
+   R1 step            step(A3 -> B4)
+   R1 step            step(C3 -> B4)
+   R1 step            step(G1 -> F2)
+   R1 step            step(G1 -> H2)
+   R2 capture         jump(C3 over D4 to E5)
+   R3 forced capture  must_capture()
+   R4 legal move      legal(C3 -> D4)
+   R6 continue jump   sequence(C3xE5xG7)
+
+Rule firing counts: R1 step=4, R2 capture=1, R3 forced capture=1, R4 legal move=1, R6 continue jump=1
+
+Complete legal turns derived:
+   C3xE5xG7   (double jump)
+
+Game's own movesAvailable(): C3-D4
+Inference first steps       : C3-D4
+Quiet moves such as A3-B4 and G1-F2/H2 are correctly absent: R3 (forced capture) removed them.

@@ -1,0 +1,6 @@
+pos_code,position,players,avg_mpg,est_total_min,avg_ppg
+C,Center,41,18.7,6789.0,8.5
+PG,Point Guard,38,23.8,8752.0,11.4
+PF,Power Forward,46,18.7,7893.0,7.8
+SG,Shooting Guard,42,19.9,8224.0,8.1
+SF,Small Forward,47,19.2,7867.0,6.9

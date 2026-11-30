@@ -1,0 +1,30 @@
+RUN 7  Worked example: one position through both pipelines
+
+    A  B  C  D  E  F  G  H
+8      .     .     .     W 
+7   .     .     .     .    
+6      .     .     .     . 
+5   .     .     B     .    
+4      .     w     w     . 
+3   .     .     .     .    
+2      W     .     .     . 
+1   .     .     w     .    
+w/b = white/black pawn, W/B = white/black king.  Columns A-H = x 0-7, rows 1-8 = y 0-7.
+Black (computer) to move.
+
+INPUT   board from boardState(): 6 pieces; heuristic score for Black: -5
+
+PIPELINE A  Milestone 2 (simulatedMoves -> minimax depth 3 -> getBestMove)
+   E5-D4    search score -10000   (board after move scores -4 for Black)
+   E5-F4    search score -4   (board after move scores -4 for Black)
+   OUTPUT: E5-F4  (nodes searched: 45)
+
+PIPELINE B  Combined (forward chaining -> legal turns -> same minimax depth 3)
+   rules fired: R1 step=2, R2 capture=2, R3 forced capture=1, R4 legal move=2, R6 continue jump=2
+   E5xC3xA1     search score -2   (board after turn scores -2 for Black)
+   E5xG3        search score -4   (board after turn scores -4 for Black)
+   OUTPUT: E5xC3xA1  (nodes searched: 54)
+
+Difference: pipeline A scores a capture as a single jump and ends the turn;
+pipeline B knows the same piece must keep jumping, so it sees the full chain
+(two captures) and plays it.

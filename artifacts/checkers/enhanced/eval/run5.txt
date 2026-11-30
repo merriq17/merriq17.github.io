@@ -1,0 +1,11 @@
+RUN 5  Agreement with the game's own rules on 3,000 random positions (both colours to move)
+
+   positions checked (position x side to move)         6000
+   forward-chaining legal moves == movesAvailable()    6000
+   simulatedMoves() (minimax generator) == game rules  6000
+   disagreements found                                 0
+
+Positions where the side to move must capture: 3698
+   ...of which a multi-jump (2+ captures in one turn) is available: 943 (25.5%)
+   ...of which the minimax simulation (applySimMove) stops after one jump,
+      so the board it scores differs from the board the game produces: 943

@@ -1,0 +1,24 @@
+RUN 6  What the Milestone 2 computer does in the middle of a multi-jump
+
+Found in game seed 1026 (Milestone 2 computer playing White).
+
+    A  B  C  D  E  F  G  H
+8      .     W     .     b 
+7   b     b     .     b    
+6      b     w     .     b 
+5   w     .     .     .    
+4      .     .     b     . 
+3   w     B     w     .    
+2      .     w     .     w 
+1   .     .     .     w    
+w/b = white/black pawn, W/B = white/black king.  Columns A-H = x 0-7, rows 1-8 = y 0-7.
+White has just made the first jump of a multi-jump with the piece on D6.
+The game now requires that same piece to keep jumping (selectedTileAt=D6, pieceCaptured=True).
+
+getBestMove(3) searches every piece and returns: D2-C3
+That move starts on D2, not D6.  (It captures the piece on C3.)
+CompTurn() called 3 times: board changed = False, game messages = ['Cannot perform that action.']
+Result: the game rejects the move every time and the computer asks for it again. The program stops responding.
+
+With the combined method, rule R6 builds the whole jump chain as ONE turn, so the
+program is never asked to choose a move in the middle of a jump.

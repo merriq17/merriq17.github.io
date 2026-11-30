@@ -1,0 +1,82 @@
+[
+  {
+    "code": "GALE01",
+    "name": "Gale Reef",
+    "length": "5 nights / 6 days",
+    "start": "2026-11-14",
+    "resort": "Gale Reef Dive Resort",
+    "perPerson": "$799.00",
+    "image": "/images/reef1.jpg",
+    "description": "Sed et augue lorem. In sit amet placerat arcu. Mauris volutpat ipsum ac justo mollis vel vestibulum orci gravida. Vestibulum sit amet porttitor odio. Nulla facilisi. Fusce at pretium felis."
+  },
+  {
+    "code": "DAWS02",
+    "name": "Dawson's Reef",
+    "length": "7 nights / 8 days",
+    "start": "2026-12-05",
+    "resort": "Dawson's Reef Resort & Spa",
+    "perPerson": "$999.00",
+    "image": "/images/reef2.jpg",
+    "description": "Integer magna leo, posuere et dignissim vitae, porttitor at odio. Pellentesque a metus nec magna placerat volutpat. Nunc nisi mi, elementum sit amet aliquet quis, tristique quis nisl."
+  },
+  {
+    "code": "CLAI03",
+    "name": "Claire's Reef",
+    "length": "4 nights / 5 days",
+    "start": "2027-01-20",
+    "resort": "Claire's Reef Lodge",
+    "perPerson": "$649.00",
+    "image": "/images/reef3.jpg",
+    "description": "Donec sed felis risus. Nulla facilisi. Donec a orci tellus, et auctor odio. Fusce ac orci nibh, quis semper arcu. Cras orci neque, euismod et accumsan ac, sagittis molestie lorem."
+  },
+  {
+    "code": "KAYK04",
+    "name": "Kayak the Mangroves",
+    "length": "3 nights / 4 days",
+    "start": "2027-02-12",
+    "resort": "Mangrove Bay Eco Lodge",
+    "perPerson": "$475.00",
+    "image": "/images/kayak.jpg",
+    "description": "Paddle quiet mangrove channels with a local guide, spot herons and rays from the water, and finish each day with a seafood dinner at the lodge. No kayaking experience needed."
+  },
+  {
+    "code": "WALL05",
+    "name": "Wall Dive Week",
+    "length": "6 nights / 7 days",
+    "start": "2027-03-06",
+    "resort": "Blue Wall Dive Resort",
+    "perPerson": "$1,149.00",
+    "image": "/images/dive-site.png",
+    "description": "Two boat dives a day along a vertical coral wall, with an optional night dive. Best suited to certified divers with at least 20 logged dives. Gear rental is available on site."
+  },
+  {
+    "code": "SOUN06",
+    "name": "Sea Sound Escape",
+    "length": "4 nights / 5 days",
+    "start": "2027-04-09",
+    "resort": "Sea Sound Beach Resort",
+    "perPerson": "$699.00",
+    "image": "/images/sea-sound.jpg",
+    "description": "A relaxed beachfront stay with snorkeling trips, sunset sails, and a spa day included. Ideal for couples or small groups who want sun and water without a packed schedule."
+  },
+  {
+    "code": "TURT07",
+    "name": "Turtle Cove Snorkel",
+    "length": "5 nights / 6 days",
+    "start": "2027-05-21",
+    "resort": "Turtle Cove Resort & Spa",
+    "perPerson": "$849.00",
+    "image": "/images/reef1.jpg",
+    "description": "Guided snorkel outings to a sheltered cove known for green sea turtles. Includes daily breakfast, a marine-life talk, and a family-friendly shallow reef excursion."
+  },
+  {
+    "code": "CORA08",
+    "name": "Coral Gardens Intensive",
+    "length": "8 nights / 9 days",
+    "start": "2027-06-18",
+    "resort": "Coral Gardens Dive Lodge",
+    "perPerson": "$1,399.00",
+    "image": "/images/reef2.jpg",
+    "description": "A full week and a half of diving across three reef systems, with a dive instructor on every boat. Includes an underwater photography workshop and a certification-upgrade option."
+  }
+]

@@ -1,0 +1,18 @@
+<div id="contents">
+	<div class="box">
+		<div>
+			<div class="body">
+				<h1>{{pageTitle}}</h1>
+				<ul id="sites">
+					{{#each sites}}
+					<li>
+						<a href="/travel"><img src="{{this.image}}" alt="Img"></a>
+						<h2><a href="/travel">{{this.name}}</a></h2>
+						<p>{{this.description}}</p>
+					</li>
+					{{/each}}
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>

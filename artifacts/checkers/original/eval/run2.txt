@@ -1,0 +1,35 @@
+RUN 2  Weighted-material minimax (Milestone 2 method) on a mid-game position
+
+    A  B  C  D  E  F  G  H
+8      b     .     b     b 
+7   b     b     b     b    
+6      .     .     .     . 
+5   b     .     w     b    
+4      .     .     .     . 
+3   w     .     .     w    
+2      w     .     w     . 
+1   w     w     w     w    
+w/b = white/black pawn, W/B = white/black king.  Columns A-H = x 0-7, rows 1-8 = y 0-7.
+Black (computer) to move.
+
+Heuristic score of this position for Black: +0
+
+Candidate moves scored by minimax at depth 3 (positive favours Black):
+   A5-B4     score -1
+   A7-B6     score +0
+   C7-B6     score +0
+   C7-D6     score +0
+   E7-D6     score +1   <- chosen
+   E7-F6     score +1
+   G5-F4     score +0
+   G5-H4     score +0
+   G7-F6     score +0
+   G7-H6     score +0
+
+Depth sweep from the same position:
+   depth   chosen   score   nodes searched   time (ms)
+       1   A5-B4       +0               10         0.5
+       2   A7-B6       +0               79         2.6
+       3   E7-D6       +1              384        14.3
+       4   A7-B6       +0             2204        62.4
+       5   G5-F4       +1            11183       238.0

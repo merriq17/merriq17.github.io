@@ -1,0 +1,20 @@
+QUERY PLANS ON THE REAL DATA (214 rows)
+
+Top 10 scorers on one team
+  without indexes: SCAN player_season | USE TEMP B-TREE FOR ORDER BY
+  with indexes:    SEARCH player_season USING INDEX idx_ps_team_pts (team_code=?)
+
+League top 10 scorers in a season
+  without indexes: SCAN player_season | USE TEMP B-TREE FOR ORDER BY
+  with indexes:    SEARCH player_season USING INDEX idx_ps_season_pts (season_id=?)
+
+Count players at a position
+  without indexes: SCAN player_season
+  with indexes:    SEARCH player_season USING COVERING INDEX idx_ps_pos (pos_code=?)
+
+MEDIAN TIME PER QUERY ON THE SCALED COPY (214000 rows, 30 runs each)
+  Top 10 scorers on one team              21.20 ms ->   0.014 ms  (1466x faster)
+  League top 10 scorers in a season        0.18 ms ->   0.013 ms  (14x faster)
+  Count players at a position             19.14 ms ->   1.098 ms  (17x faster)
+  Note: without the new indexes, the season query on the scaled copy can already skip-scan the
+  composite primary key (player_id, season_id, team_code), so the new index helps it less.

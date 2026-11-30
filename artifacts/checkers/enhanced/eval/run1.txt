@@ -1,0 +1,21 @@
+RUN 1  Heuristic evaluation (evaluateBoard / pieceScore from Checkers_v24.py)
+
+Test position (the Milestone 2 weighted-scoring test): White = 1 pawn + 1 king, Black = 1 king
+    A  B  C  D  E  F  G  H
+8      .     .     .     . 
+7   .     .     .     .    
+6      .     .     B     . 
+5   .     .     .     .    
+4      .     .     .     . 
+3   .     W     .     .    
+2      .     .     .     . 
+1   w     .     .     .    
+
+pieceScore(White) = 3      pieceScore(Black) = 2
+evaluateBoard(board, White) = +1   evaluateBoard(board, Black) = -1
+hasMorePieces() for White to move: True   (raw piece count is 2 vs 1, weighted is 3 vs 2)
+
+Why weighting matters: 3 white pawns vs 2 black kings
+raw piece count : White 3 > Black 2   -> unweighted rule says White is ahead
+weighted score  : White 3 vs Black 4 -> weighted rule says White is NOT ahead
+evaluateBoard(board, White) = -1

@@ -1,0 +1,16 @@
+RUN 8  Complete games played through the game's own rule code (Action, movesAvailable)
+
+Setup: standard start, 4 random opening plies, colours alternated, 40 games per match,
+150-turn limit (a game that reaches it is scored a draw), depth 3 for both search methods.
+
+   match                                  A wins  B wins  draws  hung  avg turns
+   M2 heuristic (A) v Random legal (B)        37       2      0     1       52.8
+   Combined (A) v Random legal (B)            40       0      0     0       46.4
+   Combined (A) v M2 heuristic (B)            16       2     22     0      107.6
+
+Average decision time per call (pure Python, unoptimised):
+   Random legal      0.6 ms   (1844 calls)
+   M2 heuristic      4.4 ms   (3136 calls)
+   Combined         43.9 ms   (2934 calls)
+
+"hung" = the game stopped responding: the computer kept asking for a move the game rejects.

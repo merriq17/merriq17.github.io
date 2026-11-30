@@ -1,0 +1,13 @@
+DATA QUALITY REPORT
+source: NBA_playoffs_2023_24.csv
+rows loaded: 214
+rows rejected: 0
+normalizations:
+  2P% 0.0 with no attempts -> NULL                             15 rows
+  3P% 0.0 with no attempts -> NULL                             33 rows
+  3P% kept: attempts round to 0.0 per game but some were made  1 rows
+  FG% 0.0 with no attempts -> NULL                             7 rows
+  FT% 0.0 with no attempts -> NULL                             50 rows
+  eFG% 0.0 with no attempts -> NULL                            7 rows
+foreign key violations: 0
+integrity check: ok
